@@ -1,0 +1,9 @@
+import { Link } from '@tanstack/react-router';
+import { Heart,ArrowUpRight,Plus,Star } from 'lucide-react';
+import { Button } from './Button';
+import { useStore } from '../../context/StoreContext';
+import { money } from '../../data/catalog';
+export function ProductCard({product}){
+ const {wishlist,toggleWishlist,add}=useStore();
+ return <article className="product-card"><div className="product-image"><Link to="/product/$id" params={{id:product.id}} aria-label={`View ${product.name}`}><img src={product.image} alt={product.name} width="480" height="480" loading="lazy"/></Link>{product.badge&&<span className={`product-badge ${product.badge==='NEW'?'badge-new':''}`}>{product.badge==='SALE'?`−${Math.round((1-product.price/product.originalPrice)*100)}%`:product.badge}</span>}<Button variant="icon" className={wishlist.includes(product.id)?'saved':''} aria-label={`${wishlist.includes(product.id)?'Remove':'Save'} ${product.name} ${wishlist.includes(product.id)?'from':'to'} wishlist`} title="Save to wishlist" onClick={()=>toggleWishlist(product.id)}><Heart size={17} fill={wishlist.includes(product.id)?'currentColor':'none'}/></Button><Link className="product-details-link" to="/product/$id" params={{id:product.id}}>View details <ArrowUpRight size={14}/></Link></div><div className="product-card-info"><div className="product-rating"><Star size={12} fill="currentColor"/>{product.rating} <span>({product.reviews}) · Demo</span></div><Link className="product-name" to="/product/$id" params={{id:product.id}}>{product.name}</Link><div className="product-price"><span>{money(product.price)}</span>{product.originalPrice>0&&<del>{money(product.originalPrice)}</del>}<Button variant="icon" title="Add to bag" aria-label={`Add ${product.name} to bag`} onClick={()=>add(product.id)} disabled={!product.stock}><Plus size={18}/></Button></div></div></article>;
+}
